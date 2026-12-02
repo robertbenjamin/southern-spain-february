@@ -1,106 +1,209 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Southern Spain in February</title>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-  body{margin:0;background:#fff;color:#111;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-  main{max-width:640px;margin:0 auto;padding:64px 20px 80px}
-  h1{font-size:28px;font-weight:600;margin:0 0 6px}
-  h2{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#777;margin:48px 0 12px}
-  h3{font-size:18px;font-weight:600;margin:24px 0 2px}
-  p{margin:0 0 12px}
-  ul{margin:6px 0 0;padding-left:20px}
-  li{margin:2px 0}
-  .muted{color:#777}
-  dl{margin:0}
-  dt{font-weight:600;margin-top:12px}
-  dd{margin:0;color:#333}
-  footer{margin-top:56px;font-size:13px;color:#777}
+  :root{--bg:#121110;--ink:#ebe6de;--muted:#948d83;--line:#2a2724;--img:#1e1c1a}
+  [data-theme=light]{--bg:#f7f5f1;--ink:#1a1816;--muted:#6e675e;--line:#e2ddd5;--img:#e8e3db}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+  main{max-width:1040px;margin:0 auto;padding:72px 24px 96px}
+  .serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:400}
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:8px}
+  h1{font-size:clamp(36px,6vw,56px);line-height:1.05;letter-spacing:-.01em;margin:0 0 14px}
+  .lede{color:var(--muted);max-width:520px;margin:0}
+  #theme{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+  #theme:hover{color:var(--ink)}
+  h2{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:88px 0 28px;padding-top:20px;border-top:1px solid var(--line)}
+  img{display:block;width:100%;height:100%;object-fit:cover;background:var(--img);border-radius:4px}
+
+  .base{margin-bottom:72px}
+  .gallery{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:8px;aspect-ratio:2/1;margin-bottom:24px}
+  .gallery img:first-child{grid-row:span 2}
+  .base-text{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+  h3{font-size:32px;line-height:1.1;margin:0 0 6px}
+  .meta{color:var(--muted);font-size:14px;margin:0}
+  .rank{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  ul{margin:0;padding-left:18px}
+  li{margin:4px 0}
+  li::marker{color:var(--muted)}
+
+  .trips{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 24px}
+  .trips.four{grid-template-columns:repeat(4,1fr)}
+  .trip img{aspect-ratio:4/3;height:auto;margin-bottom:12px}
+  .trip h4{font-size:17px;font-weight:600;margin:0}
+  .trip .meta{margin:2px 0 6px}
+  .trip p{margin:0;font-size:15px;color:var(--ink);opacity:.85}
+
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .notes b{display:block;margin-bottom:4px}
+  .notes span{color:var(--muted);font-size:15px}
+  .pick{font-size:clamp(22px,3vw,28px);line-height:1.4;max-width:760px;margin:0}
+  footer{margin-top:88px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer a{color:inherit}
+
+  @media (max-width:760px){
+    main{padding-top:48px}
+    .gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto;aspect-ratio:auto}
+    .gallery img{aspect-ratio:4/3;height:auto}
+    .gallery img:first-child{grid-row:auto;grid-column:span 2;aspect-ratio:16/10}
+    .base-text{grid-template-columns:1fr;gap:16px}
+    .trips,.trips.four{grid-template-columns:1fr 1fr}
+    .notes{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){.trips,.trips.four{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
 
-<h1>Southern Spain in February</h1>
-<p class="muted">Remote work, February 2027. Warm, bright places with plenty to do, for when Berlin is at its greyest.</p>
+<header>
+  <div>
+    <h1 class="serif">Southern Spain in February</h1>
+    <p class="lede">Remote work, February 2027. Warm, bright places with plenty to do, for when Berlin is at its greyest.</p>
+  </div>
+  <button id="theme" type="button" aria-label="Toggle light and dark mode">Light mode</button>
+</header>
 
 <h2>Bases for a few weeks</h2>
 
-<h3>Málaga</h3>
-<p class="muted">Best all-rounder · 17–18 °C · coworking-rich · big airport</p>
-<ul>
-  <li>The warmest, sunniest major city on the mainland in February</li>
-  <li>Lots of coworking spaces, fast fiber, and a big remote-worker community</li>
-  <li>Picasso Museum, Centre Pompidou, Soho street art, Atarazanas market, Muelle Uno</li>
-  <li>Hammam Al Ándalus in the old town for spa evenings</li>
-</ul>
+<section class="base">
+  <div class="gallery">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Da_Gibralfaro_%28cropped%292.jpg/1280px-Da_Gibralfaro_%28cropped%292.jpg" alt="Málaga and its port seen from Gibralfaro">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Alcazaba_de_M%C3%A1laga_overview.jpg/960px-Alcazaba_de_M%C3%A1laga_overview.jpg" alt="The Alcazaba of Málaga" loading="lazy">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/Torrecatedralypalmeras.jpg" alt="Málaga Cathedral tower with palm trees" loading="lazy">
+  </div>
+  <div class="base-text">
+    <div>
+      <p class="rank">1 · Best all-rounder</p>
+      <h3 class="serif">Málaga</h3>
+      <p class="meta">17–18 °C · coworking-rich · big airport</p>
+    </div>
+    <ul>
+      <li>The warmest, sunniest major city on the mainland in February</li>
+      <li>Lots of coworking spaces, fast fiber, and a big remote-worker community</li>
+      <li>Picasso Museum, Centre Pompidou, Soho street art, Atarazanas market, Muelle Uno</li>
+      <li>Hammam Al Ándalus in the old town for spa evenings</li>
+    </ul>
+  </div>
+</section>
 
-<h3>Almería &amp; Cabo de Gata</h3>
-<p class="muted">Most sun, fewest people · driest in Europe · car needed · cheap</p>
-<ul>
-  <li>Volcanic coves and empty beaches in the Cabo de Gata natural park</li>
-  <li>The Tabernas desert, where spaghetti westerns were filmed</li>
-  <li>An unglamorous city, but tapas come free with every drink</li>
-  <li>Suits focused work during the day and hikes or drives in the evening</li>
-</ul>
+<section class="base">
+  <div class="gallery">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Arrecife_de_las_Sirenas.jpg/1280px-Arrecife_de_las_Sirenas.jpg" alt="Arrecife de las Sirenas, Cabo de Gata" loading="lazy">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Amanecer_en_el_desierto.jpg/960px-Amanecer_en_el_desierto.jpg" alt="Sunrise in the Tabernas desert" loading="lazy">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Alcazaba_de_Almer%C3%ADa.jpg/960px-Alcazaba_de_Almer%C3%ADa.jpg" alt="The Alcazaba of Almería" loading="lazy">
+  </div>
+  <div class="base-text">
+    <div>
+      <p class="rank">2 · Most sun, fewest people</p>
+      <h3 class="serif">Almería &amp; Cabo de Gata</h3>
+      <p class="meta">Driest in Europe · car needed · cheap</p>
+    </div>
+    <ul>
+      <li>Volcanic coves and empty beaches in the Cabo de Gata natural park</li>
+      <li>The Tabernas desert, where spaghetti westerns were filmed</li>
+      <li>An unglamorous city, but tapas come free with every drink</li>
+      <li>Suits focused work during the day and hikes or drives in the evening</li>
+    </ul>
+  </div>
+</section>
 
-<h3>Granada</h3>
-<p class="muted">Most to see, but cold · ~15 °C days, near 0 °C nights · student city · cheap</p>
-<ul>
-  <li>The Alhambra and the Albaicín, best seen over several visits rather than one rushed day</li>
-  <li>Free tapas with every drink, and a lively student scene</li>
-  <li>Ski in the Sierra Nevada in the morning, Arab baths in the evening</li>
-  <li>Ranked last: grey or cold spells are more likely than on the coast, and old flats are often poorly heated</li>
-</ul>
+<section class="base">
+  <div class="gallery">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg/1280px-Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg" alt="The Alhambra at dawn" loading="lazy">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/El_Albayz%C3%ADn_panorama_%282010%29.jpg/960px-El_Albayz%C3%ADn_panorama_%282010%29.jpg" alt="Panorama of the Albaicín" loading="lazy">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Sierra_Nevada_desde_el_embalse_del_Cubillas%2C_en_Atarfe_%28Granada%29.jpg/960px-Sierra_Nevada_desde_el_embalse_del_Cubillas%2C_en_Atarfe_%28Granada%29.jpg" alt="Snow-capped Sierra Nevada" loading="lazy">
+  </div>
+  <div class="base-text">
+    <div>
+      <p class="rank">3 · Most to see, but cold</p>
+      <h3 class="serif">Granada</h3>
+      <p class="meta">~15 °C days, near 0 °C nights · student city · cheap</p>
+    </div>
+    <ul>
+      <li>The Alhambra and the Albaicín, best seen over several visits rather than one rushed day</li>
+      <li>Free tapas with every drink, and a lively student scene</li>
+      <li>Ski in the Sierra Nevada in the morning, Arab baths in the evening</li>
+      <li>Ranked last: grey or cold spells are more likely than on the coast, and old flats are often poorly heated</li>
+    </ul>
+  </div>
+</section>
 
 <h2>Day trips from Málaga</h2>
-<dl>
-  <dt>Caminito del Rey <span class="muted">· ~1 h</span></dt>
-  <dd>By car or train to El Chorro. Cliff walkway over a gorge. Book tickets ahead.</dd>
-  <dt>Antequera &amp; El Torcal <span class="muted">· ~40 min</span></dt>
-  <dd>UNESCO dolmens and a karst landscape of stacked limestone.</dd>
-  <dt>Córdoba <span class="muted">· ~1 h by train</span></dt>
-  <dd>The Mezquita and the old Jewish quarter.</dd>
-  <dt>Nerja &amp; Frigiliana <span class="muted">· ~50 min</span></dt>
-  <dd>White village, Nerja caves and the Balcón de Europa.</dd>
-  <dt>Marbella &amp; Mijas <span class="muted">· ~40 min</span></dt>
-  <dd>Old-town lanes, the seafront promenade and a white hill village.</dd>
-</dl>
+<div class="trips">
+  <article class="trip">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Caminito_del_Rey_3.jpg/960px-Caminito_del_Rey_3.jpg" alt="The Caminito del Rey walkway" loading="lazy">
+    <h4>Caminito del Rey</h4><p class="meta">~1 h by car or train</p>
+    <p>Cliff walkway over a gorge near El Chorro. Book tickets ahead.</p>
+  </article>
+  <article class="trip">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Rocks_El_Torcal_de_Antequera_karst_Andalusia_Spain.jpg/960px-Rocks_El_Torcal_de_Antequera_karst_Andalusia_Spain.jpg" alt="Limestone rocks of El Torcal" loading="lazy">
+    <h4>Antequera &amp; El Torcal</h4><p class="meta">~40 min</p>
+    <p>UNESCO dolmens and a karst landscape of stacked limestone.</p>
+  </article>
+  <article class="trip">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Mezquita_de_C%C3%B3rdoba_desde_el_aire_%28C%C3%B3rdoba%2C_Espa%C3%B1a%29.jpg/960px-Mezquita_de_C%C3%B3rdoba_desde_el_aire_%28C%C3%B3rdoba%2C_Espa%C3%B1a%29.jpg" alt="The Mezquita of Córdoba from above" loading="lazy">
+    <h4>Córdoba</h4><p class="meta">~1 h by high-speed train</p>
+    <p>The Mezquita and the old Jewish quarter.</p>
+  </article>
+  <article class="trip">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Frigiliana%2C_Spain.jpg/960px-Frigiliana%2C_Spain.jpg" alt="White houses of Frigiliana" loading="lazy">
+    <h4>Nerja &amp; Frigiliana</h4><p class="meta">~50 min east</p>
+    <p>A whitewashed village, the Nerja caves and the Balcón de Europa. Also good as a slow weekend.</p>
+  </article>
+  <article class="trip">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Captivating_Views_of_Old_Town_Marbella.jpg/960px-Captivating_Views_of_Old_Town_Marbella.jpg" alt="Old town of Marbella" loading="lazy">
+    <h4>Marbella &amp; Mijas</h4><p class="meta">~40 min west</p>
+    <p>Old-town lanes, the seafront promenade and a white hill village.</p>
+  </article>
+</div>
 
 <h2>Weekend trips from Málaga</h2>
-<dl>
-  <dt>Ronda &amp; Setenil <span class="muted">· ~1 h 45 by car</span></dt>
-  <dd>The Puente Nuevo over the gorge, and a village built into the rock.</dd>
-  <dt>Granada <span class="muted">· ~1 h 30</span></dt>
-  <dd>The Alhambra (book weeks ahead), the Albaicín, a hammam, maybe a ski day.</dd>
-  <dt>Seville <span class="muted">· ~2 h by train</span></dt>
-  <dd>The Alcázar, the cathedral and flamenco in Triana.</dd>
-  <dt>Gibraltar &amp; Tarifa <span class="muted">· ~1 h 45</span></dt>
-  <dd>The Rock and its monkeys, then the windy southern tip of Europe.</dd>
-</dl>
-
-<h2>Worth a week, not a month</h2>
-<dl>
-  <dt>Tarifa</dt>
-  <dd>A real remote-worker and kitesurfing scene where Europe nearly touches Africa. Off-season in February and very windy: great if you kite, bleak if you don't.</dd>
-  <dt>Nerja &amp; Frigiliana</dt>
-  <dd>Whitewashed villages and quiet coves 50 minutes east of Málaga. Better for a weekend than as a base.</dd>
-</dl>
+<div class="trips four">
+  <article class="trip">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Punte_Nuevo_Bridge%2C_Ronda_-_Spain.jpg/960px-Punte_Nuevo_Bridge%2C_Ronda_-_Spain.jpg" alt="Puente Nuevo bridge in Ronda" loading="lazy">
+    <h4>Ronda &amp; Setenil</h4><p class="meta">~1 h 45 by car</p>
+    <p>The Puente Nuevo over the gorge, and a village built into the rock.</p>
+  </article>
+  <article class="trip">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Patio_de_la_Acequia_%28Generalife%29_-_DSC07863_%28slightly_cropped_and_sharpened%29.jpg/960px-Patio_de_la_Acequia_%28Generalife%29_-_DSC07863_%28slightly_cropped_and_sharpened%29.jpg" alt="Patio de la Acequia in the Generalife, Granada" loading="lazy">
+    <h4>Granada</h4><p class="meta">~1 h 30</p>
+    <p>The Alhambra (book weeks ahead), the Albaicín, a hammam, maybe a ski day.</p>
+  </article>
+  <article class="trip">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg/960px-Plaza_de_Espa%C3%B1a_%28Sevilla%29_-_01.jpg" alt="Plaza de España in Seville" loading="lazy">
+    <h4>Seville</h4><p class="meta">~2 h by train</p>
+    <p>The Alcázar, the cathedral and flamenco in Triana.</p>
+  </article>
+  <article class="trip">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Playa_de_Valdevaqueros.JPG/960px-Playa_de_Valdevaqueros.JPG" alt="Valdevaqueros beach near Tarifa" loading="lazy">
+    <h4>Gibraltar &amp; Tarifa</h4><p class="meta">~1 h 45</p>
+    <p>The Rock and its monkeys, then Tarifa, where Europe nearly touches Africa. Windy in February: great if you kite, bleak if you don't.</p>
+  </article>
+</div>
 
 <h2>Only in February</h2>
-<ul>
-  <li><strong>Almond blossom:</strong> peaks roughly early to mid February in the Axarquía hills and the Alpujarras.</li>
-  <li><strong>Ski &amp; hammam:</strong> Sierra Nevada slopes in the morning, Arab baths in Granada by evening.</li>
-  <li><strong>Sea at ~15 °C:</strong> you can swim if you're brave, but it isn't beach weather.</li>
-</ul>
+<div class="notes">
+  <div><b>Almond blossom</b><span>Peaks roughly early to mid February in the Axarquía hills and the Alpujarras.</span></div>
+  <div><b>Ski &amp; hammam</b><span>Sierra Nevada slopes in the morning, Arab baths in Granada by evening.</span></div>
+  <div><b>Sea at ~15 °C</b><span>You can swim if you're brave, but it isn't beach weather.</span></div>
+</div>
 
 <h2>The pick</h2>
-<p>Three to four weeks in Málaga, a weekend in Nerja &amp; Frigiliana for the almond blossom, and four days in Granada with Alhambra tickets booked well ahead.</p>
+<p class="pick serif">Three to four weeks in Málaga, a weekend in Nerja &amp; Frigiliana for the almond blossom, and four days in Granada with Alhambra tickets booked well ahead.</p>
 
-<footer>Temperatures are typical February daytime highs. Travel times are approximate.</footer>
+<footer>Photos: Wikimedia Commons, via each place's Wikipedia article (CC licenses; see the file pages for credits). Temperatures are typical February daytime highs. Travel times are approximate.</footer>
 
 </main>
+<script>
+  var b=document.getElementById('theme'),r=document.documentElement;
+  function label(){b.textContent=r.dataset.theme==='dark'?'Light mode':'Dark mode'}
+  b.onclick=function(){r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}label()};
+  label();
+</script>
 </body>
 </html>
